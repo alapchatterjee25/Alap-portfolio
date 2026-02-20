@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Alap Chatterjee | Professional Photographer, Video Editor & Web Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===== RESET & GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+    background-color: #0c0c14;
+    overflow-x: hidden;
+}
+
+/* ===== BEAUTIFUL ANIMATED BACKGROUND ===== */
+.ambient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: linear-gradient(135deg, #0c0c14 0%, #1a1a2e 100%);
+    overflow: hidden;
+}
+
+.ambient-bg::before, .ambient-bg::after {
+    content: '';
+    position: absolute;
+    width: 50vmax;
+    height: 50vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    animation: floatOrb 15s infinite alternate ease-in-out;
+}
+
+.ambient-bg::before {
+    background: #ff4da6;
+    top: -20vmax;
+    left: -20vmax;
+}
+
+.ambient-bg::after {
+    background: #4d79ff;
+    bottom: -20vmax;
+    right: -10vmax;
+    animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(10vw, 10vh) scale(1.2); }
+}
+
+section {
+    padding: 120px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== NAVBAR (Fixed for Mobile) ===== */
+nav {
+    background: rgba(12, 12, 20, 0.8);
+    backdrop-filter: blur(20px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+nav.scrolled {
+    background: rgba(12, 12, 20, 0.95);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ff4da6;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hamburger:hover {
+    color: #ff4da6;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    margin: 0 1.2rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: linear-gradient(90deg, #ff4da6, #ff69b4);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #ff4da6;
+}
+
+.order-nav-btn {
+    color: #ff4da6 !important;
+    font-weight: 600 !important;
+    border: 1px solid rgba(255,77,166,0.5);
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.order-nav-btn::after {
+    display: none;
+}
+
+.order-nav-btn:hover {
+    background: rgba(255,77,166,0.1);
+    border-color: #ff4da6;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #ff4da6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem; 
+    color: #a0a5b5;
+    margin-bottom: 2.5rem;
+    min-height: 40px; 
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+.typewriter-text {
+    color: #ff4da6; 
+    font-weight: 500;
+}
+
+.cursor {
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 300;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #ff4da6, #ff69b4);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255,77,166,0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255,77,166,0.5);
+}
+
+/* ===== CONTACT BUTTONS (NEW) ===== */
+.contact-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #ff4da6;
+    color: #ff4da6;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 77, 166, 0.1);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255,77,166,0.2);
+    border-color: #ff4da6;
+}
+
+/* Icon hover bounce effect */
+.contact-buttons .btn i {
+    transition: transform 0.3s ease;
+}
+
+.contact-buttons .btn:hover i {
+    transform: translateY(-3px);
+}
+
+.scroll-indicator {
+    font-size: 1.5rem;
+    margin-top: 4rem;
+    color: #ff4da6;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ===== SECTION HEADERS ===== */
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    color: #ffffff;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff4da6, #ff69b4);
+    border-radius: 2px;
+}
+
+/* ===== ABOUT ===== */
+.about-text {
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.1rem;
+    color: #a0a5b5;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin-top: 3rem;
+}
+
+.skills li {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.skills li i {
+    display: block;
+    font-size: 2.5rem;
+    color: #ff4da6;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.skills li:hover {
+    transform: translateY(-5px);
+    background: rgba(255,77,166,0.05);
+    border-color: rgba(255,77,166,0.3);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.skills li:hover i {
+    transform: scale(1.1);
+}
+
+/* ===== GALLERY / WORK ===== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 20px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    cursor: zoom-in;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.gallery img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-color: rgba(255,77,166,0.4);
+}
+
+/* ===== CARDS (Video, Coding, Shop, Surprises) ===== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    list-style: none;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #ff4da6, #4d79ff);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card h3, .card h4 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+}
+
+.card h4 i {
+    color: #ff4da6;
+    margin-right: 8px;
+}
+
+.card p {
+    color: #a0a5b5;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255,77,166,0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ff4da6;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.card a:hover {
+    color: #fff;
+}
+
+/* Shop specific */
+.card h3.price {
+    font-family: 'Inter', sans-serif;
+    color: #ff4da6;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.add-to-cart-btn {
+    padding: 0.8rem;
+    background: transparent;
+    border: 1px solid #ff4da6;
+    color: #ff4da6;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+}
+
+.add-to-cart-btn:hover {
+    background: #ff4da6;
+    color: white;
+}
+
+/* ===== CONTACT ===== */
+.contact {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    border-radius: 20px;
+    margin: 4rem auto 2rem;
+    padding: 4rem 2rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    max-width: 800px;
+}
+
+.contact-info {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    color: #a0a5b5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.contact-info i {
+    color: #ff4da6;
+    margin-right: 0.8rem;
+    font-size: 1.3rem;
+    width: 25px;
+}
+
+/* ===== FLOATING BUTTONS & UTILS ===== */
+.floating-actions {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1002;
+}
+
+.float-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4d79ff, #00d2ff);
+    color: white;
+    font-size: 1.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    border: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.float-btn.cart-btn {
+    background: linear-gradient(135deg, #ff4da6, #ff69b4);
+}
+
+.float-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: white;
+    color: #ff4da6;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.back-to-top.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: rgba(255,77,166,0.8);
+    color: white;
+    border-color: transparent;
+}
+
+/* ===== OVERLAYS & MODALS ===== */
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.lightbox.active { display: flex; opacity: 1; }
+.lightbox-content {
+    max-width: 90%; max-height: 90vh;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+.lightbox.active .lightbox-content { transform: scale(1); }
+.close-lightbox {
+    position: absolute; top: 20px; right: 30px;
+    color: #fff; font-size: 35px; cursor: pointer; transition: color 0.3s; z-index: 2001;
+}
+.close-lightbox:hover { color: #ff4da6; }
+
+/* Chat Window */
+.chat-window {
+    position: fixed;
+    bottom: 100px; right: 30px;
+    width: 350px; max-width: calc(100vw - 40px); height: 450px;
+    background: #11111a; border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    display: none; flex-direction: column;
+    z-index: 2004; overflow: hidden;
+    transform: translateY(20px); opacity: 0; transition: all 0.3s ease;
+}
+.chat-window.active { display: flex; transform: translateY(0); opacity: 1; }
+.chat-header {
+    background: linear-gradient(135deg, #ff4da6, #ff69b4);
+    padding: 1rem; font-weight: 600; text-align: center;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.chat-notice {
+    background: rgba(255, 204, 0, 0.1); color: #ffd700;
+    font-size: 0.75rem; padding: 0.8rem; text-align: center; line-height: 1.4;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.chat-body {
+    flex-grow: 1; padding: 1rem; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.chat-msg {
+    max-width: 85%; padding: 10px 15px; border-radius: 15px; font-size: 0.9rem; line-height: 1.4;
+}
+.msg-client {
+    background: rgba(255,255,255,0.1); align-self: flex-end; border-bottom-right-radius: 4px;
+}
+.msg-alap {
+    background: rgba(255,77,166,0.15); border: 1px solid rgba(255,77,166,0.2);
+    align-self: flex-start; border-bottom-left-radius: 4px; color: #e0e0e0;
+}
+.chat-input-area {
+    display: flex; padding: 10px; background: rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+.chat-input-area input {
+    flex-grow: 1; background: rgba(255,255,255,0.05); border: none; color: white;
+    padding: 10px 15px; outline: none; border-radius: 20px; font-family: 'Inter', sans-serif;
+}
+.chat-input-area button {
+    background: #ff4da6; color: white; border: none; border-radius: 50%;
+    width: 40px; height: 40px; margin-left: 10px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; transition: 0.3s;
+}
+.chat-input-area button:hover { transform: scale(1.05); }
+
+/* Cart Modal */
+.cart-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+    z-index: 2005; display: none; opacity: 0; transition: opacity 0.3s ease;
+}
+.cart-overlay.active { display: block; opacity: 1; }
+.cart-modal {
+    position: fixed; top: 0; right: -400px;
+    width: 400px; max-width: 100%; height: 100vh;
+    background: #0c0c14; border-left: 1px solid rgba(255,255,255,0.05);
+    z-index: 2006; padding: 2rem; display: flex; flex-direction: column;
+    transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.05); overflow-y: auto;
+}
+.cart-modal.active { right: 0; }
+.cart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1.5rem;
+}
+.cart-header h3 { color: #fff; font-family: 'Playfair Display', serif; }
+.cart-header h3 i { color: #ff4da6; margin-right: 10px; }
+.close-cart { cursor: pointer; font-size: 1.5rem; transition: color 0.3s; color: #a0a5b5; }
+.close-cart:hover { color: #ff4da6; }
+.cart-items { flex-grow: 1; overflow-y: auto; margin-bottom: 1.5rem; }
+.cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 10px; margin-bottom: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.cart-total {
+    font-size: 1.2rem; font-weight: 600; text-align: right; margin-bottom: 1.5rem; color: #fff;
+}
+.payment-section {
+    background: rgba(255,77,166,0.05); padding: 1.5rem; border-radius: 15px;
+    border: 1px solid rgba(255,77,166,0.2); text-align: center; display: none;
+}
+.payment-section h4 { color: #fff; margin-bottom: 1rem; }
+.qr-placeholder {
+    width: 150px; height: 150px; background: #fff; margin: 0 auto 1rem;
+    display: flex; justify-content: center; align-items: center; color: #000; border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    text-align: center; padding: 2rem; background: rgba(0,0,0,0.5); border-top: 1px solid rgba(255,255,255,0.05);
+    color: #a0a5b5; font-size: 0.9rem; position: relative; z-index: 1; margin-bottom: 20px;
+}
+
+/* Reveal Animation */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* =========================================
+   RESPONSIVE STYLES (Mobile Chrome Fixes)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Navbar fixes */
+    .hamburger { display: block; }
+    nav ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(12, 12, 20, 0.98);
+        flex-direction: column;
+        padding: 1rem 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        z-index: -1;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+    nav ul.show {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    nav a {
+        display: block;
+        margin: 1rem 0;
+        font-size: 1.1rem;
+    }
+    .order-nav-btn {
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
+
+    /* Adjust padding/margins */
+    section { padding: 100px 15px 50px; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .gallery { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    
+    /* Modals & Floating buttons */
+    .chat-window { bottom: 100px; right: 20px; width: calc(100vw - 40px); }
+    .cart-modal { width: 100%; right: -100%; }
+    .back-to-top { bottom: 20px; left: 20px; width: 45px; height: 45px; }
+    .floating-actions { bottom: 20px; right: 20px; }
+    .float-btn { width: 50px; height: 50px; font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-bg"></div>
+
+<audio id="bgMusic" loop>
+    <source src="images/ambient-music.mp3" type="audio/mpeg">
+</audio>
+
+<nav>
+    <div class="nav-container">
+        <a href="#home" class="logo">Alap<span>.</span></a>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul id="nav-ul">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#video-editing">Video</a></li>
+            <li><a href="#coding">Coding</a></li>
+            <li><a href="#shop" class="order-nav-btn">Order Now</a></li> 
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero reveal" id="home">
+    <h1>Alap Chatterjee</h1>
+    <p class="hero-subtitle"><span id="typewriter" class="typewriter-text"></span><span class="cursor">|</span></p>
+    <a href="#shop" class="btn">View Store & Services</a>
+    <div class="scroll-indicator"><i class="fas fa-angle-down"></i></div>
+</section>
+
+<section class="section reveal" id="about">
+    <h2>About Me</h2>
+    <p class="about-text">Passionate creative professional specializing in wedding cinematography, photo editing, and modern web development. Diploma in Computer Science from Sikkim Alpine University.</p>
+    <p class="about-text">Music enthusiast excelling in classical vocals, with multiple awards from performances accompanied by harmonium.</p>
+    
+    <ul class="skills">
+        <li class="reveal"><i class="fas fa-code"></i> HTML/CSS/JS</li>
+        <li class="reveal"><i class="fas fa-camera"></i> Photography & Retouching</li>
+        <li class="reveal"><i class="fas fa-video"></i> Cinematic Video Editing</li>
+        <li class="reveal"><i class="fas fa-music"></i> Classical Vocal Performance</li>
+        <li class="reveal"><i class="fas fa-cogs"></i> C/C++ Programming</li>
+    </ul>
+</section>
+
+<section class="section reveal" id="work">
+    <h2>Photography Portfolio</h2>
+    <div class="gallery">
+        <img src="images/img1.jpg" alt="Project 1" class="reveal gallery-item">
+        <img src="images/bird.jpg" alt="Bird Photography" class="reveal gallery-item">
+    </div>
+</section>
+
+<section class="section reveal" id="video-editing">
+    <h2>Video Editing Services</h2>
+    <p class="about-text">Professional cinematic editing for Instagram Reels, YouTube, events & weddings. Advanced color grading, beat-sync, smooth transitions.</p>
+    <ul class="cards-grid video-services">
+        <li class="card reveal"><h4><i class="fab fa-instagram"></i> Reels & Shorts</h4><p>Engaging short-form content optimized for virality and high retention.</p></li>
+        <li class="card reveal"><h4><i class="fas fa-palette"></i> Colour Grading</h4><p>Professional mood-setting through advanced visual color correction.</p></li>
+        <li class="card reveal"><h4><i class="fas fa-cut"></i> Transitions</h4><p>Seamless cuts and visual effects that keep the viewer hooked.</p></li>
+        <li class="card reveal"><h4><i class="fas fa-headphones"></i> Beat Sync</h4><p>Perfectly timed audio-visual synchronization to elevate energy.</p></li>
+        <li class="card reveal"><h4><i class="fas fa-glass-cheers"></i> Event Highlights</h4><p>Beautiful, cinematic summaries of weddings and corporate events.</p></li>
+    </ul>
+</section>
+
+<section class="section reveal" id="coding">
+    <h2>Web Development Projects</h2>
+    <div class="cards-grid coding-skills">
+        <div class="card reveal">
+            <h4><i class="fas fa-laptop-code"></i> Personal Portfolio</h4>
+            <p>Fully responsive design with CSS Grid, Flexbox, advanced animations & glassmorphism effects.</p>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-images"></i> Interactive Gallery</h4>
+            <p>Hover modals, sleek image lightboxes, and smooth JS interactivity.</p>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-code-branch"></i> Web Applications</h4>
+            <p>Custom calculators, interactive to-do lists, and dynamic JavaScript tools.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" id="shop">
+    <h2>Shop & Services</h2>
+    <p class="about-text">Order personalized physical gifts or book my professional digital editing services directly!</p>
+    
+    <div class="cards-grid">
+        <div class="card reveal">
+            <h4><i class="fas fa-mobile-alt"></i> Custom Backcover</h4>
+            <p>High-quality printed phone covers with your personal photos or designs.</p>
+            <h3 class="price">₹299</h3>
+            <button class="add-to-cart-btn" onclick="addToCart('Customized Backcover', 299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-image"></i> Custom Frame</h4>
+            <p>Beautiful wooden frames for your special memories and QR code displays.</p>
+            <h3 class="price">₹399 <span style="font-size: 0.8rem; font-weight: normal; color: #a0a5b5;">(depends on size)</span></h3>
+            <button class="add-to-cart-btn" onclick="addToCart('Customized Frame', 399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-id-card"></i> Wallet Card</h4>
+            <p>Durable PVC wallet cards personalized with your favorite memory.</p>
+            <h3 class="price">₹149</h3>
+            <button class="add-to-cart-btn" onclick="addToCart('Wallet Card', 149)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+        
+        <div class="card reveal">
+            <h4><i class="fas fa-magic"></i> Pro Photo Editing</h4>
+            <p>Advanced retouching, color grading, and manipulation for your photos.</p>
+            <h3 class="price">₹99</h3>
+            <button class="add-to-cart-btn" onclick="addToCart('Pro Photo Editing', 99)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-birthday-cake"></i> Story Making</h4>
+            <p>Aesthetic, beat-synced stories for birthdays, anniversaries, and occasions.</p>
+            <h3 class="price">₹50</h3>
+            <button class="add-to-cart-btn" onclick="addToCart('Story Making', 50)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-film"></i> Reel Video Editing</h4>
+            <p>Professional cinematic editing for Instagram Reels and YouTube Shorts.</p>
+            <h3 class="price">₹399</h3>
+            <button class="add-to-cart-btn" onclick="addToCart('Reel Video Editing', 399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" id="surprises">
+    <h2>Interactive Surprises</h2>
+    <div class="cards-grid">
+        <div class="card reveal">
+            <h4><i class="fas fa-question-circle"></i> Yes or No Oracle</h4>
+            <p>Fun interactive page for quick yes/no answers designed purely with HTML/JS!</p>
+            <a href="https://alapchatterjee25.github.io/infinite-love.../" target="_blank"><i class="fas fa-external-link-alt"></i> Try It Now</a>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-rose"></i> Rose Day Wishes</h4>
+            <p>Animated digital roses with beautiful personalized messages.</p>
+            <a href="https://alapchatterjee25.github.io/Rose/" target="_blank"><i class="fas fa-external-link-alt"></i> View Wishes</a>
+        </div>
+        <div class="card reveal">
+            <h4><i class="fas fa-heart"></i> Virtual Love Court</h4>
+            <p>A customized, vivid solver-fusing "HTML/CSS".</p>
+            <a href="https://alapchatterjee25.github.io/love-court/" target="_blank"><i class="fas fa-external-link-alt"></i> View Project</a>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" id="achievements">
+    <h2>Music Achievements</h2>
+    <p class="about-text">Awards and certificates from vocal performances showcasing classical excellence.</p>
+    <div class="gallery">
+        <div class="card reveal" style="padding: 1.5rem;">
+            <img src="images/prize.jpg" alt="Singing Prize" class="gallery-item" style="height: 200px; margin-bottom: 1rem;">
+            <h4 style="margin-bottom: 0.5rem;">First Prize Winner</h4>
+            <p style="margin-bottom: 0;">Excellence in solo vocal performance.</p>
+        </div>
+        <div class="card reveal" style="padding: 1.5rem;">
+            <img src="images/certificate.jpg" alt="Certificate 1" class="gallery-item" style="height: 200px; margin-bottom: 1rem;">
+            <h4 style="margin-bottom: 0.5rem;">Outstanding Talent</h4>
+            <p style="margin-bottom: 0;">Recognized for superior vocal skills.</p>
+        </div>
+        <div class="card reveal" style="padding: 1.5rem;">
+            <img src="images/certificate2.jpg" alt="Certificate 2" class="gallery-item" style="height: 200px; margin-bottom: 1rem;">
+            <h4 style="margin-bottom: 0.5rem;">Music Proficiency</h4>
+            <p style="margin-bottom: 0;">Classical and modern singing mastery.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact reveal" id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-info">
+        <p><i class="fas fa-envelope"></i> alapchatterjee2208@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +91 XXXXX XXXXX</p>
+        <p><i class="fas fa-map-marker-alt"></i> West Bengal, India</p>
+    </div>
+    
+    <div class="contact-buttons">
+        <a href="mailto:alapchatterjee2208@gmail.com" class="btn">
+            <i class="fas fa-envelope"></i> Gmail Me
+        </a>
+        <a href="https://ig.me/m/alaps_raagas_chords" target="_blank" class="btn btn-outline">
+            <i class="fab fa-instagram"></i> Direct DM
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Alap Chatterjee — Creative Portfolio | Designed with <i class="fas fa-heart" style="color: #ff4da6;"></i></p>
+</footer>
+
+<div class="lightbox" id="imageLightbox">
+    <span class="close-lightbox">&times;</span>
+    <img class="lightbox-content" id="fullImage" src="" alt="Full size view">
+</div>
+
+<a href="#home" id="backToTop" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<div class="floating-actions">
+    <button class="float-btn chat-btn" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </button>
+    <button class="float-btn cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+    </button>
+</div>
+
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <span><i class="fas fa-user-circle"></i> Chat with Alap</span>
+        <i class="fas fa-times" style="cursor:pointer;" onclick="toggleChat()"></i>
+    </div>
+    <div class="chat-notice">
+        ⚠️ <strong>IMPORTANT:</strong> Send photos/videos as <b>Document Files</b> (.zip, .pdf) to maintain quality!
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="chat-msg msg-alap">Hi! Ready to place an order or discuss a project? Let me know! (Records are saved automatically).</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleChatEnter(event)">
+        <button onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag"></i> Your Order</h3>
+        <i class="fas fa-times close-cart" onclick="toggleCart()"></i>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p style="color:#a0a5b5; text-align:center; margin-top:20px;">Your cart is empty.</p>
+    </div>
+    <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+    
+    <button class="btn" style="width:100%; text-align:center; margin-bottom:1.5rem;" onclick="showPayment()" id="checkoutBtn">Proceed to Checkout</button>
+    
+    <div class="payment-section" id="paymentSection">
+    <h4>Scan QR to Pay via UPI</h4>
+    <div class="qr-placeholder">
+        <img src="images/my-qr-code.jpg" alt="UPI QR Code" style="width: 100%; height: 100%; border-radius: 10px; object-fit: contain;">
+    </div>
+    <p style="font-size: 0.9rem; color:#a0a5b5; margin-bottom:15px;">UPI ID: alapchatterjee@upi</p>
+    <button class="btn" style="width:100%; font-size:0.95rem; padding:0.8rem;" onclick="confirmOrder()">I Have Paid</button>
+</div>
+</div>
+
+<script>
+    // 1. Navbar Background Change & Mobile Hamburger
+    const nav = document.querySelector('nav');
+    const hamburger = document.getElementById('hamburger');
+    const navUl = document.getElementById('nav-ul');
+    const navLinks = document.querySelectorAll('#nav-ul li a');
+
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    hamburger.addEventListener('click', () => {
+        navUl.classList.toggle('show');
+        hamburger.innerHTML = navUl.classList.contains('show') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navUl.classList.remove('show');
+            hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+
+    // 2. Scroll Reveal Effect
+    function revealOnScroll() {
+        var reveals = document.querySelectorAll('.reveal');
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add('active');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // 3. Image Lightbox Logic
+    const lightbox = document.getElementById('imageLightbox');
+    const lightboxImg = document.getElementById('fullImage');
+    const closeBtn = document.querySelector('.close-lightbox');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    galleryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            lightbox.classList.add('active');
+            lightboxImg.src = this.src; 
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        setTimeout(() => lightboxImg.src = "", 300); 
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape" && lightbox.classList.contains('active')) closeLightbox();
+    });
+
+    // 4. Rotating Word Typewriter Effect
+    const words = [
+        "Photographer",
+        "Video Editor",
+        "Web Developer",
+        "Creative Artist"
+    ];
+
+    let i = 0, j = 0;
+    let currentWord = "";
+    let isDeleting = false;
+    const typewriterElement = document.getElementById("typewriter");
+
+    function typeEffect(){
+        currentWord = words[i];
+
+        if(isDeleting){
+            typewriterElement.textContent = currentWord.substring(0, j--);
+        } else {
+            typewriterElement.textContent = currentWord.substring(0, j++);
+        }
+
+        if(!isDeleting && j === currentWord.length + 1){
+            isDeleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+
+        if(isDeleting && j === 0){
+            isDeleting = false;
+            i = (i + 1) % words.length;
+        }
+
+        setTimeout(typeEffect, isDeleting ? 50 : 100);
+    }
+    setTimeout(typeEffect, 1000);
+
+    // 5. Back to Top Button Logic
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add("active");
+        } else {
+            backToTopBtn.classList.remove("active");
+        }
+    });
+
+    // 6. CART & SHOP LOGIC
+    let cart = [];
+    
+    function addToCart(itemName, itemPrice) {
+        cart.push({ name: itemName, price: itemPrice });
+        updateCartUI();
+        
+        const cartBtn = document.querySelector('.cart-btn');
+        cartBtn.style.transform = 'scale(1.2) translateY(-5px)';
+        setTimeout(() => cartBtn.style.transform = 'scale(1) translateY(0)', 200);
+        
+        if (!document.getElementById('cartModal').classList.contains('active')) {
+            toggleCart();
+        }
+    }
+
+    function updateCartUI() {
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const cartCountSpan = document.getElementById('cartCount');
+        
+        cartCountSpan.innerText = cart.length;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="color:#a0a5b5; text-align:center; margin-top:20px;">Your cart is empty.</p>';
+            cartTotalSpan.innerText = '0';
+            document.getElementById('checkoutBtn').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            return;
+        }
+        
+        document.getElementById('checkoutBtn').style.display = 'block';
+        let total = 0;
+        cartItemsDiv.innerHTML = ''; 
+        
+        cart.forEach((item, index) => {
+            total += item.price;
+            cartItemsDiv.innerHTML += `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <div>
+                        <span style="color:#ff4da6; font-weight:bold; margin-right:15px;">₹${item.price}</span>
+                        <i class="fas fa-trash" style="cursor:pointer; color:#a0a5b5; transition: 0.3s;" onmouseover="this.style.color='#ff4da6'" onmouseout="this.style.color='#a0a5b5'" onclick="removeFromCart(${index})"></i>
+                    </div>
+                </div>
+            `;
+        });
+        
+        cartTotalSpan.innerText = total;
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+        if(cart.length === 0) {
+            document.getElementById('paymentSection').style.display = 'none';
+        }
+    }
+
+    function toggleCart() {
+        const modal = document.getElementById('cartModal');
+        const overlay = document.getElementById('cartOverlay');
+        modal.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    function showPayment() {
+        if(cart.length > 0) {
+            document.getElementById('paymentSection').style.display = 'block';
+            document.getElementById('checkoutBtn').style.display = 'none';
+        }
+    }
+
+    function confirmOrder() {
+        alert("Payment Prompt Triggered! Please send your Order details and payment screenshot in the Chat below.");
+        toggleCart();
+        cart = [];
+        updateCartUI();
+        if(!document.getElementById('chatWindow').classList.contains('active')) {
+            toggleChat();
+        }
+    }
+
+    // 7. CHAT LOGIC
+    function toggleChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        chatWindow.classList.toggle('active');
+    }
+
+    function handleChatEnter(e) {
+        if(e.key === 'Enter') sendMsg();
+    }
+
+    function sendMsg() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if(text === '') return;
+
+        const chatBody = document.getElementById('chatBody');
+        
+        const clientMsg = document.createElement('div');
+        clientMsg.className = 'chat-msg msg-client';
+        clientMsg.innerText = text;
+        chatBody.appendChild(clientMsg);
+        
+        input.value = '';
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        setTimeout(() => {
+            const alapMsg = document.createElement('div');
+            alapMsg.className = 'chat-msg msg-alap';
+            alapMsg.innerHTML = "Got it! Please make sure to attach any photos or videos as a <b>Document file</b>. I will check and reply shortly.";
+            chatBody.appendChild(alapMsg);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
